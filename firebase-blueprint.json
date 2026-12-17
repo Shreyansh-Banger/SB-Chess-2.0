@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public chess profile and Elo ratings without PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "avatar": { "type": "string", "maxLength": 300 },
+        "isPublic": { "type": "boolean" },
+        "bulletRating": { "type": "number" },
+        "blitzRating": { "type": "number" },
+        "rapidRating": { "type": "number" },
+        "classicalRating": { "type": "number" },
+        "puzzleRating": { "type": "number" },
+        "gamesPlayed": { "type": "number" },
+        "wins": { "type": "number" },
+        "losses": { "type": "number" },
+        "draws": { "type": "number" },
+        "bestRating": { "type": "number" },
+        "currentStreak": { "type": "number" },
+        "averageAccuracy": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "username",
+        "isPublic",
+        "bulletRating",
+        "blitzRating",
+        "rapidRating",
+        "classicalRating",
+        "puzzleRating",
+        "gamesPlayed",
+        "wins",
+        "losses",
+        "draws",
+        "updatedAt"
+      ]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private authenticated user account and PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 60 },
+        "preferredTheme": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "SavedGame": {
+      "title": "SavedGame",
+      "description": "User saved chess game in personal cloud library",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "whitePlayer": { "type": "string", "maxLength": 60 },
+        "blackPlayer": { "type": "string", "maxLength": 60 },
+        "result": { "type": "string", "enum": ["1-0", "0-1", "1/2-1/2", "*"] },
+        "pgn": { "type": "string", "maxLength": 30000 },
+        "fen": { "type": "string", "maxLength": 200 },
+        "eco": { "type": "string", "maxLength": 12 },
+        "openingName": { "type": "string", "maxLength": 100 },
+        "timeControl": { "type": "string", "maxLength": 32 },
+        "variant": { "type": "string", "maxLength": 32 },
+        "folder": { "type": "string", "maxLength": 48 },
+        "tags": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "whiteAccuracy": { "type": "number" },
+        "blackAccuracy": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "whitePlayer",
+        "blackPlayer",
+        "result",
+        "pgn",
+        "fen",
+        "timeControl",
+        "variant",
+        "folder",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Completed match history record",
+      "type": "object",
+      "properties": {
+        "whiteUid": { "type": "string", "maxLength": 128 },
+        "blackUid": { "type": "string", "maxLength": 128 },
+        "whiteName": { "type": "string", "maxLength": 60 },
+        "blackName": { "type": "string", "maxLength": 60 },
+        "result": { "type": "string", "enum": ["1-0", "0-1", "1/2-1/2", "*"] },
+        "termination": { "type": "string", "maxLength": 48 },
+        "pgn": { "type": "string", "maxLength": 30000 },
+        "timeControl": { "type": "string", "maxLength": 32 },
+        "variant": { "type": "string", "maxLength": 32 },
+        "rated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "whiteUid",
+        "blackUid",
+        "whiteName",
+        "blackName",
+        "result",
+        "termination",
+        "pgn",
+        "timeControl",
+        "variant",
+        "rated",
+        "createdAt"
+      ]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Chess tournament event",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "format": { "type": "string", "enum": ["Swiss", "Round Robin", "Arena"] },
+        "timeControl": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["open", "active", "completed"] },
+        "maxPlayers": { "type": "number" },
+        "playerCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "creatorId",
+        "title",
+        "format",
+        "timeControl",
+        "status",
+        "maxPlayers",
+        "playerCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TournamentParticipant": {
+      "title": "TournamentParticipant",
+      "description": "Participant registration in a tournament",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "rating": { "type": "number" },
+        "score": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "rating", "score", "joinedAt"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public chess player profile and ratings"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user account metadata"
+    },
+    "/users/{userId}/savedGames/{gameId}": {
+      "schema": { "$ref": "#/entities/SavedGame" },
+      "description": "Cloud-synced saved games owned by the user"
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Immutable completed match records"
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Community and arena chess tournaments"
+    },
+    "/tournaments/{tournamentId}/participants/{userId}": {
+      "schema": { "$ref": "#/entities/TournamentParticipant" },
+      "description": "Registered participants within a tournament"
+    }
+  }
+}

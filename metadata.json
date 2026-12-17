@@ -1,0 +1,6 @@
+{
+  "name": "SB Chess",
+  "description": "SB Chess — Think. Play. Master. A professional chess platform featuring Stockfish 19 WASM analysis, 3D chessboards, real-time online multiplayer, opening explorer, tactical puzzles, and chess variants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

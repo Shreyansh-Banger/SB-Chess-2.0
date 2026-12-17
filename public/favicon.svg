@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#121418"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M32 10L32 17M28.5 13.5H35.5" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M22 21C22 18.8 26.5 17 32 17C37.5 17 42 18.8 42 21L39.5 31H24.5L22 21Z" fill="#F4F1EA"/>
+  <path d="M23 34H41L43.5 43H20.5L23 34Z" fill="#D4AF37"/>
+  <rect x="17" y="46" width="30" height="6" rx="2" fill="#F4F1EA"/>
+  <text x="32" y="28" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="8.5" fill="#121418" letter-spacing="0.8">SB</text>
+</svg>
