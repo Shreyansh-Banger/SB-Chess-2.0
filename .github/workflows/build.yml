@@ -8,6 +8,10 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install
       - run: bunx vite build --base=./
+      - run: |
+          mkdir -p dist/src/assets/images
+          cp -r src/assets/images/* dist/src/assets/images/
+          find dist -type f \( -name "*.js" -o -name "*.html" -o -name "*.css" \) -exec sed -i 's|/src/assets/|./src/assets/|g' {} +
       - uses: actions/upload-artifact@v4
         with:
           name: crazygames-build
